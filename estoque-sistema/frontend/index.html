@@ -84,7 +84,7 @@ async function criar(){
 
   document.getElementById('msg-add').innerText = "Adicionando...";
 
-  const r = await fetch(API + "/produtos", {
+  const r = await fetch(API + "/api/produtos", {
     method: "POST",
     headers: {"Content-Type":"application/json"},
     body: JSON.stringify({nome, categoria, preco, quantidade, estoque_minimo, device_id: deviceId})
