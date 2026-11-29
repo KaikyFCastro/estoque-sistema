@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consulta Estoque</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Arial}body{background:#0f172a;color:#fff;margin:0;padding:14px}
+h1{font-size:20px;text-align:center}
+input{width:100%;padding:14px;border-radius:12px;border:none;margin:10px 0;font-size:16px}
+.card{background:#1e293b;padding:14px;border-radius:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.card b{font-size:17px;display:block}.card small{color:#94a3b8}
+.qtd{font-size:22px;font-weight:bold;text-align:right}
+.baixo{border-left:5px solid #ef4444}.ok{border-left:5px solid #22c55e}
+.badge{font-size:11px;padding:3px 8px;border-radius:20px;font-weight:bold}
+.top{display:flex;gap:8px}.top div{flex:1;background:#1e293b;padding:10px;border-radius:12px;text-align:center}
+.top b{display:block;font-size:20px}
+</style>
+</head>
+<body>
+<h1>📦 Consultar Estoque</h1>
+<div class="top"><div>Total<b id="total">0</b></div><div>Em Alerta<b id="alerta" style="color:#f87171">0</b></div></div>
+<input id="busca" placeholder="🔍 Buscar produto..." oninput="listar()">
+<div id="lista"></div>
+<p id="msg" style="text-align:center;color:#94a3b8"></p>
+<script>
+const API='http://192.168.18.7:3001/api';
+let produtos=[];
+async function listar(){
+  const token=localStorage.getItem('token');
+  if(!token){ document.getElementById('msg').innerText='Faça login no PC primeiro na mesma rede, ou abra o index.html e faça login.'; return; }
+  const r=await fetch(API+'/produtos',{headers:{Authorization:'Bearer '+token}});
+  produtos=await r.json();
+  const busca=document.getElementById('busca').value.toLowerCase();
+  const f=produtos.filter(p=>p.nome.toLowerCase().includes(busca));
+  document.getElementById('total').innerText=produtos.length;
+  document.getElementById('alerta').innerText=produtos.filter(p=>p.quantidade<=p.estoque_minimo).length;
+  document.getElementById('lista').innerHTML=f.map(p=>`
+  <div class="card ${p.quantidade<=p.estoque_minimo?'baixo':'ok'}">
+    <div><b>${p.nome}</b><small>${p.categoria} • R$ ${p.preco}</small><br>
+    ${p.quantidade<=p.estoque_minimo?'<span class="badge" style="background:#ef4444">⚠️ BAIXO - REPOSIÇÃO</span>':'<span class="badge" style="background:#22c55e;color:#000">● OK</span>'}
+    </div>
+    <div class="qtd">${p.quantidade}<div style="font-size:11px;font-weight:normal;color:#94a3b8">em estoque</div></div>
+  </div>`).join('') || '<p style="text-align:center">Nenhum produto encontrado</p>';
+}
+listar();
+</script>
+</body>
+</html>
