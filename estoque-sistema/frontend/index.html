@@ -57,7 +57,7 @@ function headers() {
 }
 
 async function listar() {
-  const r = await fetch(API + '/produtos', { headers: headers() });
+ const r = await fetch(API + '/api/produtos?device_id=' + deviceId, { headers: headers() });
   produtos = await r.json();
   const el = document.getElementById('lista');
   el.innerHTML = produtos.map(p => `
@@ -76,7 +76,7 @@ async function criar(){
   const preco = document.getElementById('p-preco').value;
   const quantidade = document.getElementById('p-qtd').value;
   const estoque_minimo = document.getElementById('p-min').value;
-
+}
   if(!nome){
     document.getElementById('msg-add').innerText = "Digite o nome do produto!";
     return;
@@ -84,11 +84,11 @@ async function criar(){
 
   document.getElementById('msg-add').innerText = "Adicionando...";
 
-  const r = await fetch(API + "/api/produtos", {
+ const r = await fetch(API + "/api/produtos?device_id=" + deviceId, {
     method: "POST",
-    headers: {"Content-Type":"application/json"},
+    headers: { ...headers(), "Content-Type": "application/json" },
     body: JSON.stringify({nome, categoria, preco, quantidade, estoque_minimo, device_id: deviceId})
-  });
+});
 
   if(r.ok){
     document.getElementById('msg-add').innerText = "Produto adicionado!";
@@ -103,7 +103,7 @@ async function criar(){
     const erro = await r.text();
     document.getElementById('msg-add').innerText = "Erro: " + erro;
   }
-}
+
 
 async function mov(id, tipo) {
   const q = prompt('Quantidade?');
