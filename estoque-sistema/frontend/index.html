@@ -43,7 +43,7 @@
 </div>
 
 <script>
-const API = "https://seu-projeto.onrender.com";
+const API = "https://estoque-sistema-jb2x.onrender.com";
 let produtos = [];
 
 let deviceId = localStorage.getItem('deviceId');
@@ -70,21 +70,38 @@ async function listar() {
   `).join('');
 }
 
-async function criar() {
-  const nome = document.getElementById('nome').value;
-  const tipo = document.getElementById('tipo').value;
-  const preco = document.getElementById('preco').value;
-  const quantidade = document.getElementById('quantidade').value;
+async function criar(){
+  const nome = document.getElementById('p-nome').value;
+  const categoria = document.getElementById('p-categoria').value;
+  const preco = document.getElementById('p-preco').value;
+  const quantidade = document.getElementById('p-qtd').value;
+  const estoque_minimo = document.getElementById('p-min').value;
 
-  const r = await fetch(API + '/produtos', {
-    method: 'POST',
-    headers: headers(),
-    body: JSON.stringify({ nome, tipo, preco, quantidade })
+  if(!nome){
+    document.getElementById('msg-add').innerText = "Digite o nome do produto!";
+    return;
+  }
+
+  document.getElementById('msg-add').innerText = "Adicionando...";
+
+  const r = await fetch(API + "/produtos", {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({nome, categoria, preco, quantidade, estoque_minimo, device_id: deviceId})
   });
-  if (r.ok) {
+
+  if(r.ok){
+    document.getElementById('msg-add').innerText = "Produto adicionado!";
+    document.getElementById('p-nome').value = "";
+    document.getElementById('p-categoria').value = "";
+    document.getElementById('p-preco').value = "";
+    document.getElementById('p-qtd').value = "";
+    document.getElementById('p-min').value = "";
     listar();
+    setTimeout(()=>{ document.getElementById('msg-add').innerText = "" }, 2000);
   } else {
-    alert('Erro ao criar');
+    const erro = await r.text();
+    document.getElementById('msg-add').innerText = "Erro: " + erro;
   }
 }
 
