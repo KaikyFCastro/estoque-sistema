@@ -4,56 +4,45 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Estoque - Kaiky</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
     * { font-family: 'Inter', system-ui, sans-serif !important; }
-  body { background: #111111 !important; color: #fff !important; }
+  
+  body { background: #0B1220 !important; }
 
-  /* FORÇA TODO TEXTO A FICAR BRANCO */
-  h1, h2, h3, p, label, span, div { color: #fff !important; }
-  h1 span { color: #FFB800 !important; }
-
-  /* CARDS - volta pra linha, não um embaixo do outro */
-  .grid { display: grid !important; grid-template-columns: 1fr 1fr 1fr !important; gap: 12px !important; }
+  /* Cards do topo mais bonitos */
   .bg-slate-800 {
-    background: #1C1C1E !important;
-    border: 1px solid #2E2E30 !important;
-    border-left: 4px solid #FFB800 !important;
-    border-radius: 12px !important;
-    padding: 16px !important;
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
+    border: 1px solid #334155 !important;
+    border-radius: 16px !important;
+    transition: all 0.2s;
+  }
+  .bg-slate-800:hover {
+    transform: translateY(-3px);
+    border-color: #6366f1 !important;
+    box-shadow: 0 10px 30px rgba(99,102,241,0.2);
   }
 
-  /* Inputs - fundo escuro */
-  input, select {
-    background: #1C1C1E !important;
-    border: 1px solid #3a3a3a !important;
-    border-radius: 10px !important;
-    color: #fff !important;
+  /* Inputs */
+  input {
+    border-radius: 12px !important;
     padding: 14px !important;
+    border: 1px solid #334155 !important;
   }
-  input::placeholder { color: #888 !important; }
   input:focus {
-    border-color: #FFB800 !important;
-    box-shadow: 0 0 0 3px rgba(255,184,0,0.2) !important;
+    border-color: #6366f1 !important;
+    box-shadow: 0 0 0 3px rgba(99,102,241,0.25) !important;
     outline: none !important;
   }
 
-  /* Botões */
+  /* Botão Adicionar */
   button {
-    border-radius: 10px !important;
-    font-weight: 800 !important;
-    color: #111 !important;
-    background: #fff !important;
-  }
-  /* Botão ADICIONAR - amarelo */
-  button.bg-blue-600, button.bg-indigo-600, button[type="submit"] {
-    background: linear-gradient(90deg, #FFB800, #FF6B00) !important;
-    color: #111 !important;
+    border-radius: 12px !important;
+    font-weight: 700 !important;
   }
 
-  /* Tabela */
-  table { color: #fff !important; }
-  th { color: #FFB800 !important; }
+  /* Título */
+  h1 { letter-spacing: -0.5px; }
 </style>
 </head>
 <body>
