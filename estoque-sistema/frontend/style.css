@@ -1,0 +1,156 @@
+/* ===== ESTOQUE PRO - TEMA GALPÃO ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #111111;
+  color: #FFFFFF;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ===== TOPO ===== */
+header, .topo {
+  background: #1C1C1E;
+  padding: 18px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid #FFB800;
+}
+
+h1 { font-size: 28px; font-weight: 900; }
+h1 span { color: #FFB800; }
+h2 { font-size: 20px; margin-bottom: 12px; }
+h2 span { color: #FFB800; }
+p, label, span { color: #E5E5E5; }
+
+/* ===== CONTAINER ===== */
+.container, main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* ===== CARDS DE RESUMO ===== */
+.resumo, .cards, .dashboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.card {
+  background: #1C1C1E;
+  border: 1px solid #2E2E30;
+  border-left: 5px solid #FFB800;
+  padding: 18px;
+  border-radius: 14px;
+}
+
+.card b, .card h3 { font-size: 32px; color: #FFFFFF; }
+.card p, .card small { color: #AAAAAA; font-size: 14px; }
+
+/* ===== FORMULÁRIO / ADICIONAR PRODUTO ===== */
+form, .form-box, .add-produto {
+  background: #1C1C1E;
+  border: 1px solid #2E2E30;
+  padding: 20px;
+  border-radius: 14px;
+  margin: 20px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+input, select {
+  background: #2E2E30;
+  color: #fff;
+  border: 1px solid #444;
+  padding: 12px;
+  border-radius: 8px;
+  flex: 1;
+  min-width: 140px;
+}
+
+input::placeholder { color: #AAAAAA; }
+
+/* ===== BOTÕES ===== */
+button {
+  background: #FFB800;
+  color: #000;
+  font-weight: 800;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover { background: #FFC82E; }
+
+/* Botão Entrada - Verde */
+.btn-entrada, .entrada {
+  background: #22C55E !important;
+  color: #fff !important;
+}
+
+/* Botão Saída - Vermelho */
+.btn-saida, .saida {
+  background: #EF4444 !important;
+  color: #fff !important;
+}
+
+/* Botão Sair / Secundário */
+.btn-sair, .btn-cinza {
+  background: #2E2E30 !important;
+  color: #fff !important;
+  border: 1px solid #555 !important;
+}
+
+/* ===== TABELA / LISTA DE PRODUTOS ===== */
+table {
+  width: 100%;
+  background: #1C1C1E;
+  border-collapse: collapse;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+th {
+  background: #2E2E30;
+  color: #FFB800;
+  text-align: left;
+  padding: 12px;
+  font-size: 13px;
+}
+
+td {
+  padding: 12px;
+  border-top: 1px solid #2E2E30;
+  color: #E5E5E5;
+}
+
+/* ===== LOGIN (não mistura mais) ===== */
+.login-box, #login {
+  background: #1C1C1E;
+  border: 1px solid #2E2E30;
+  border-top: 5px solid #FFB800;
+  max-width: 400px;
+  margin: 60px auto;
+  padding: 28px;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.login-box input {
+  width: 100%;
+  margin: 8px 0;
+}
+
+.login-box button { width: 100%; margin-top: 10px; }
+
+/* ===== CELULAR ===== */
+@media (max-width: 700px) {
+  .resumo, .cards, .dashboard { grid-template-columns: 1fr; }
+  form { flex-direction: column; }
+  header { flex-direction: column; gap: 10px; text-align: center; }
+}
