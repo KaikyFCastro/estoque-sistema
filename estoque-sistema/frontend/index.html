@@ -4,6 +4,46 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Estoque - Kaiky</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+    * { font-family: 'Inter', system-ui, sans-serif !important; }
+  
+  body { background: #0B1220 !important; }
+
+  /* Cards do topo mais bonitos */
+  .bg-slate-800 {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
+    border: 1px solid #334155 !important;
+    border-radius: 16px !important;
+    transition: all 0.2s;
+  }
+  .bg-slate-800:hover {
+    transform: translateY(-3px);
+    border-color: #6366f1 !important;
+    box-shadow: 0 10px 30px rgba(99,102,241,0.2);
+  }
+
+  /* Inputs */
+  input {
+    border-radius: 12px !important;
+    padding: 14px !important;
+    border: 1px solid #334155 !important;
+  }
+  input:focus {
+    border-color: #6366f1 !important;
+    box-shadow: 0 0 0 3px rgba(99,102,241,0.25) !important;
+    outline: none !important;
+  }
+
+  /* Botão Adicionar */
+  button {
+    border-radius: 12px !important;
+    font-weight: 700 !important;
+  }
+
+  /* Título */
+  h1 { letter-spacing: -0.5px; }
+</style>
 <style>
 *{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}body{background:#0f172a;color:#fff;margin:0;padding:20px}
 .container{max-width:1000px;margin:auto}.card{background:#1e293b;padding:20px;border-radius:16px;margin-bottom:20px;box-shadow:0 10px 25px rgba(0,0,0,.3)}
@@ -25,7 +65,7 @@ table{width:100%;border-collapse:collapse}th,td{padding:12px;text-align:left;bor
 <body>
 <div id="toast">✅ Produto adicionado!</div>
 <div class="container">
-<h1>📦 Sistema de Estoque</h1>
+<h1>📦 Estoque <span style="color:#818cf8">Pro</span></h1>
 
 <div id="tela-login" class="card">
 <h2>Login / Cadastro</h2>
