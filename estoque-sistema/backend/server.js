@@ -21,7 +21,7 @@ app.get('/api/produtos', async (req, res) => {
 });
 
 // CRIAR
-app.post('/produtos', async (req, res) => {
+app.post('/api/produtos', async (req, res) => {
   try {
     const { nome, categoria, preco, quantidade, estoque_minimo, device_id } = req.body;
     const precoNum = parseFloat(String(preco).replace(',', '.')) || 0;
