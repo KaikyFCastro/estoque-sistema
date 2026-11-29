@@ -43,69 +43,69 @@
 </div>
 
 <script>
-const API = "https://estoque-sistema-jb2x.onrender.com/api"
-let produtos=[];
-function getToken(){return localStorage.getItem('token')}
-function showToast(){
-  const t=document.getElementById('toast');
-  t.style.display='block';
-  setTimeout(()=>t.style.display='none',2500);
+const API = "https://seu-projeto.onrender.com";
+let produtos = [];
+
+let deviceId = localStorage.getItem('deviceId');
+if (!deviceId) {
+  deviceId = crypto.randomUUID();
+  localStorage.setItem('deviceId', deviceId);
 }
-async function cadastrar(){
-  const r=await fetch(API+'/cadastro',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome:nome.value,email:email.value,senha:senha.value})});
-  const d=await r.json(); document.getElementById('msg-login').innerText = r.ok ? 'Cadastrado! Agora clica em Entrar' : d.erro;
+
+function headers() {
+  return { 'Content-Type': 'application/json', 'x-device-id': deviceId };
 }
-async function login(){
-  const r=await fetch(API+'/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email.value,senha:senha.value})});
-  const d=await r.json(); if(!r.ok){document.getElementById('msg-login').innerText=d.erro;return;}
-  localStorage.setItem('token',d.token); localStorage.setItem('nome',d.nome); mostrar();
+
+async function listar() {
+  const r = await fetch(API + '/produtos', { headers: headers() });
+  produtos = await r.json();
+  const el = document.getElementById('lista');
+  el.innerHTML = produtos.map(p => `
+    <div class="card">
+      <b>${p.nome}</b> - ${p.tipo} - R$ ${p.preco} - Qtd: ${p.quantidade}
+      <button onclick="mov('${p.id}','entrada')">Entrada</button>
+      <button onclick="mov('${p.id}','saida')">Saída</button>
+      <button onclick="excluir('${p.id}')">Excluir</button>
+    </div>
+  `).join('');
 }
-function mostrar(){
-  document.getElementById('tela-login').classList.add('hidden');
-  document.getElementById('tela-app').classList.remove('hidden');
-  document.getElementById('nome-user').innerText=localStorage.getItem('nome');
+
+async function criar() {
+  const nome = document.getElementById('nome').value;
+  const tipo = document.getElementById('tipo').value;
+  const preco = document.getElementById('preco').value;
+  const quantidade = document.getElementById('quantidade').value;
+
+  const r = await fetch(API + '/produtos', {
+    method: 'POST',
+    headers: headers(),
+    body: JSON.stringify({ nome, tipo, preco, quantidade })
+  });
+  if (r.ok) {
+    listar();
+  } else {
+    alert('Erro ao criar');
+  }
+}
+
+async function mov(id, tipo) {
+  const q = prompt('Quantidade?');
+  if (!q) return;
+  const r = await fetch(API + '/produtos/' + id + '/movimentar', {
+    method: 'PUT',
+    headers: headers(),
+    body: JSON.stringify({ tipo, qtd: Number(q) })
+  });
+  if (r.ok) listar();
+}
+
+async function excluir(id) {
+  if (!confirm('Excluir?')) return;
+  await fetch(API + '/produtos/' + id, { method: 'DELETE', headers: headers() });
   listar();
 }
-function sair(){localStorage.clear();location.reload()}
-async function listar(){
-  const r=await fetch(API+'/produtos',{headers:{Authorization:'Bearer '+getToken()}});
-  produtos=await r.json();
-  const busca=document.getElementById('busca').value.toLowerCase();
-  const filtrados=produtos.filter(p=>p.nome.toLowerCase().includes(busca));
-  document.getElementById('total').innerText=produtos.length;
-  document.getElementById('alerta').innerText=produtos.filter(p=>p.quantidade<=p.estoque_minimo).length;
-  const totalValor = produtos.reduce((soma,p)=> soma + (Number(p.preco)*Number(p.quantidade)), 0);
-  document.getElementById('valor-total').innerText = 'R$ ' + totalValor.toFixed(2).replace('.',',');
-  document.getElementById('lista').innerHTML=filtrados.map(p=>`
-  <tr class="${p.quantidade<=p.estoque_minimo?'baixo':''}">
-  <td><b>${p.nome}</b></td><td>${p.categoria}</td><td>R$ ${p.preco}</td>
-  <td>${p.quantidade}</td><td>${p.quantidade<=p.estoque_minimo?'<span class="badge" style="background:#ef4444;color:#fff">⚠️ BAIXO</span>':'<span class="badge" style="background:#22c55e;color:#000">● OK</span>'}</td>
-  <td><button class="btn-green" onclick="mov(${p.id},'entrada')">+ Entrada</button> <button class="btn-blue" onclick="mov(${p.id},'saida')">- Saída</button> <button class="btn-red" onclick="excluir(${p.id})">🗑️</button></td>
-  </tr>`).join('');
-}
-async function criar(){
-  const nomeVal = document.getElementById('p-nome').value;
-  if(!nomeVal){ alert('Digite o nome do produto!'); return; }
-  const r = await fetch(API+'/produtos',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+getToken()},body:JSON.stringify({nome:nomeVal,categoria:document.getElementById('p-categoria').value,preco:document.getElementById('p-preco').value,quantidade:document.getElementById('p-qtd').value,estoque_minimo:document.getElementById('p-min').value})});
-  if(!r.ok){ alert('Erro ao adicionar'); return; }
-  // LIMPA TUDO PRA PRÓXIMO PRODUTO
-  document.getElementById('p-nome').value='';
-  document.getElementById('p-categoria').value='';
-  document.getElementById('p-preco').value='';
-  document.getElementById('p-qtd').value='';
-  document.getElementById('p-min').value='';
-  document.getElementById('p-nome').focus();
-  document.getElementById('msg-add').innerText='✅ Produto adicionado! Pode cadastrar o próximo.';
-  showToast();
-  listar();
-}
-async function mov(id,tipo){
-  const q=prompt('Quantas unidades?'); if(!q) return;
-  const r=await fetch(API+'/produtos/'+id+'/movimentar',{method:'PUT',headers:{'Content-Type':'application/json',Authorization:'Bearer '+getToken()},body:JSON.stringify({tipo,quantidade:q})});
-  const d=await r.json(); if(!r.ok) alert(d.erro); listar();
-}
-async function excluir(id){ if(confirm('Excluir?')){ await fetch(API+'/produtos/'+id,{method:'DELETE',headers:{Authorization:'Bearer '+getToken()}}); listar(); } }
-if(getToken()) mostrar();
+
+listar();
 </script>
 </body>
 </html>
