@@ -154,3 +154,6 @@ td {
   form { flex-direction: column; }
   header { flex-direction: column; gap: 10px; text-align: center; }
 }
+.stats{ display:flex; gap:10px; margin:12px 0; }
+.stat{ flex:1; background:#1e293b; border-radius:10px; padding:10px 8px; text-align:center; display:flex; flex-direction:column; gap:4px; font-size:13px; color:#cbd5e1; }
+.stat b{ font-size:20px; color:#fff; }
