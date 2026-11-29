@@ -21,11 +21,20 @@ app.get('/api/produtos', async (req, res) => {
 });
 
 // CRIAR
-app.post('/api/produtos', async (req, res) => {
-  const deviceId = req.headers['x-device-id'];
-  const { nome, tipo, preco, quantidade } = req.body;
-  await pool.query('INSERT INTO produtos (nome, tipo, preco, quantidade, device_id) VALUES (?,?,?,?,?)', [nome, tipo, preco, quantidade, deviceId]);
-  res.json({ ok: true });
+app.post('/produtos', async (req, res) => {
+  try {
+    const { nome, categoria, preco, quantidade, estoque_minimo, device_id } = req.body;
+    const precoNum = parseFloat(String(preco).replace(',', '.')) || 0;
+
+    await pool.query(
+      "INSERT INTO produtos (nome, categoria, preco, quantidade, estoque_minimo, device_id) VALUES (?, ?, ?, ?, ?, ?)",
+      [nome, categoria, precoNum, quantidade, estoque_minimo, device_id]
+    );
+    res.json({ ok: true });
+  } catch (e) {
+    console.error(e);
+    res.status(500).send("Erro ao salvar: " + e.message);
+  }
 });
 
 // MOVIMENTAR
