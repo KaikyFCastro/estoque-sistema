@@ -10,18 +10,11 @@
 <div id="toast">✅ Produto adicionado!</div>
 <div class="container">
 <h1>Estoque <span style="color:#FFB800">PRO</span></h1>
-<div id="tela-login" class="card">
-<h2>Login / Cadastro</h2>
-<input id="nome" placeholder="Seu nome (só p/ cadastro)">
-<input id="email" placeholder="Email">
-<input id="senha" type="password" placeholder="Senha">
-<div class="flex"><button class="btn-green" onclick="login()">Entrar</button><button class="btn-blue" onclick="cadastrar()">Cadastrar</button></div>
-<p id="msg-login"></p>
-</div>
 
-<div id="tela-app" class="hidden">
+
+<div id="tela-app"></div>
 <div class="card">
-<h2>Olá, <span id="nome-user"></span>! <button class="btn-red" onclick="sair()" style="float:right">Sair</button></h2>
+<h2>Meu Estoque</h2>
 <div class="stats">
 <div class="stat">Total de produtos<b id="total">0</b></div>
 <div class="stat">Em alerta<b id="alerta" style="color:#f87171">0</b></div>
