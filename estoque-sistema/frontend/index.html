@@ -7,61 +7,53 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
     * { font-family: 'Inter', system-ui, sans-serif !important; }
-  body { background: #111111 !important; }
+  body { background: #111111 !important; color: #fff !important; }
 
-  /* Título Estoque Pro */
-  h1 { font-weight: 900 !important; letter-spacing: -1px !important; }
+  /* FORÇA TODO TEXTO A FICAR BRANCO */
+  h1, h2, h3, p, label, span, div { color: #fff !important; }
+  h1 span { color: #FFB800 !important; }
 
-  /* CARDS - estilo pallet */
+  /* CARDS - volta pra linha, não um embaixo do outro */
+  .grid { display: grid !important; grid-template-columns: 1fr 1fr 1fr !important; gap: 12px !important; }
   .bg-slate-800 {
     background: #1C1C1E !important;
     border: 1px solid #2E2E30 !important;
     border-left: 4px solid #FFB800 !important;
     border-radius: 12px !important;
-  }
-  .bg-slate-800:hover {
-    border-left-color: #FF6B00 !important;
-    transform: translateY(-2px);
+    padding: 16px !important;
   }
 
-  /* Números dos cards em amarelo */
-  .bg-slate-800 p:last-child, .bg-slate-800 .text-2xl {
-    color: #FFB800 !important;
-  }
-
-  /* Inputs */
+  /* Inputs - fundo escuro */
   input, select {
     background: #1C1C1E !important;
-    border: 1px solid #2E2E30 !important;
+    border: 1px solid #3a3a3a !important;
     border-radius: 10px !important;
+    color: #fff !important;
     padding: 14px !important;
-    color: white !important;
   }
+  input::placeholder { color: #888 !important; }
   input:focus {
     border-color: #FFB800 !important;
     box-shadow: 0 0 0 3px rgba(255,184,0,0.2) !important;
     outline: none !important;
   }
 
-  /* Botão Novo Produto - AMARELO EMPILHADEIRA */
+  /* Botões */
   button {
     border-radius: 10px !important;
     font-weight: 800 !important;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    color: #111 !important;
+    background: #fff !important;
   }
-  /* Botão principal */
-  .bg-blue-600, .bg-indigo-600 {
+  /* Botão ADICIONAR - amarelo */
+  button.bg-blue-600, button.bg-indigo-600, button[type="submit"] {
     background: linear-gradient(90deg, #FFB800, #FF6B00) !important;
     color: #111 !important;
-    border: none !important;
   }
 
-  /* Botão Sair - vermelho */
-  .bg-red-600 { background: #2E2E30 !important; border: 1px solid #444 !important; }
-
-  /* Badge de status */
-  .bg-yellow-500 { background: #FFB800 !important; color: #111 !important; }
+  /* Tabela */
+  table { color: #fff !important; }
+  th { color: #FFB800 !important; }
 </style>
 </head>
 <body>
