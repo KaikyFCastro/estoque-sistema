@@ -53,63 +53,32 @@ async function initDB() {
   console.log('Tabelas prontas!');
 }
 initDB();
-
-// AUTH
-function auth(req, res, next) {
-  const token = req.headers.authorization?.split(' ')[1];
-  if (!token) return res.status(401).json({ erro: 'Sem token' });
-  try {
-    req.user = jwt.verify(token, JWT_SECRET);
-    next();
-  } catch { return res.status(401).json({ erro: 'Token inválido' }); }
-}
-
-app.post('/api/cadastro', async (req, res) => {
-  const { nome, email, senha } = req.body;
-  const hash = await bcrypt.hash(senha, 10);
-  try {
-    const [r] = await pool.query('INSERT INTO usuarios (nome,email,senha) VALUES (?,?,?)', [nome, email, hash]);
-    res.json({ id: r.insertId, nome, email });
-  } catch { res.status(400).json({ erro: 'Email já existe' }); }
-});
-
-app.post('/api/login', async (req, res) => {
-  const { email, senha } = req.body;
-  const [rows] = await pool.query('SELECT * FROM usuarios WHERE email=?', [email]);
-  if (!rows.length) return res.status(400).json({ erro: 'Usuário não encontrado' });
-  const ok = await bcrypt.compare(senha, rows[0].senha);
-  if (!ok) return res.status(400).json({ erro: 'Senha incorreta' });
-  const token = jwt.sign({ id: rows[0].id, nome: rows[0].nome }, JWT_SECRET, { expiresIn: '7d' });
-  res.json({ token, nome: rows[0].nome });
-});
-
 // PRODUTOS
-app.get('/api/produtos', auth, async (req, res) => {
-  const [rows] = await pool.query('SELECT * FROM produtos WHERE usuario_id=? ORDER BY created_at DESC', [req.user.id]);
-  res.json(rows);
+app.get('/api/produtos', async (req, res) => {
+  const [rows] = await pool.query('SELECT * FROM produtos ORDER BY created_at DESC');
 });
 
-app.post('/api/produtos', auth, async (req, res) => {
+app.post('/api/produtos', async (req, res) => {
   const { nome, categoria, preco, quantidade, estoque_minimo } = req.body;
   const [r] = await pool.query('INSERT INTO produtos (usuario_id,nome,categoria,preco,quantidade,estoque_minimo) VALUES (?,?,?,?,?,?)',
     [req.user.id, nome, categoria, preco, quantidade, estoque_minimo || 5]);
   res.json({ id: r.insertId });
 });
 
-app.put('/api/produtos/:id/movimentar', auth, async (req, res) => {
+app.put('/api/produtos/:id/movimentar', async (req, res) => {
   const { tipo, quantidade } = req.body;
   const qtd = parseInt(quantidade);
-  const [rows] = await pool.query('SELECT * FROM produtos WHERE id=? AND usuario_id=?', [req.params.id, req.user.id]);
+  const [rows] = await pool.query('SELECT * FROM produtos id=? AND usuario_id=?', [req.params.id, req.user.id]);
   if (!rows.length) return res.status(404).json({ erro: 'Produto não encontrado' });
   let novaQtd = tipo === 'entrada' ? rows[0].quantidade + qtd : rows[0].quantidade - qtd;
   if (novaQtd < 0) return res.status(400).json({ erro: 'Estoque insuficiente!' });
-  await pool.query('UPDATE produtos SET quantidade=? WHERE id=?', [novaQtd, req.params.id]);
+  await pool.query('UPDATE produtos SET quantidade=? id=?', [novaQtd, req.params.id]);
   await pool.query('INSERT INTO movimentacoes (produto_id,usuario_id,tipo,quantidade) VALUES (?,?,?,?)', [req.params.id, req.user.id, tipo, qtd]);
   res.json({ novaQtd });
 });
 
-app.delete('/api/produtos/:id', auth, async (req, res) => {
-  await pool.query('DELETE FROM produtos WHERE id=? AND usuario_id=?', [req.params.id, req.user.id]);
+app.delete('/api/produtos/:id', async (req, res) => {
+  await pool.query('DELETE FROM produtos id=? AND usuario_id=?', [req.params.id, req.user.id]);
   res.json({ ok: true });
 });
 
