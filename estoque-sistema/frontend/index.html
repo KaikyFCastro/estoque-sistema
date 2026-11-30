@@ -73,13 +73,13 @@ const total = produtos.length;
 const valorTotal = produtos.reduce((s, p) => s + (Number(p.preco) * Number(p.quantidade)), 0);
 const baixo = produtos.filter(p => Number(p.quantidade) <= Number(p.estoque_minimo)).length;
 
-const elTotal = document.getElementById('total-produtos');
+const elTotal = document.getElementById('total');
 if (elTotal) elTotal.textContent = total;
-const elValor = document.getElementById('valor-total');
+const elValor = document.getElementById('valor') || document.getElementById('valor-total');
 if (elValor) elValor.textContent = 'R$ ' + valorTotal.toFixed(2);
-const elBaixo = document.getElementById('estoque-baixo');
+const elBaixo = document.getElementById('alerta') || document.getElementById('estoque-baixo');
 if (elBaixo) elBaixo.textContent = baixo;
-}
+  }
 
 async function criar(){
   const nome = document.getElementById('p-nome').value;
