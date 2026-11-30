@@ -76,11 +76,12 @@ async function criar(){
   const preco = document.getElementById('p-preco').value;
   const quantidade = document.getElementById('p-qtd').value;
   const estoque_minimo = document.getElementById('p-min').value;
-}
+ 
   if(!nome){
     document.getElementById('msg-add').innerText = "Digite o nome do produto!";
     return;
   }
+}
 
   document.getElementById('msg-add').innerText = "Adicionando...";
 
