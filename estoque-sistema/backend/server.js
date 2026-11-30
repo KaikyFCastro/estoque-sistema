@@ -54,19 +54,19 @@ app.put('/api/produtos/:id/movimentar', async (req, res) => {
 
     if (!deviceId) {
       return res.status(400).json({
-        message: 'Dispositivo não identificado'
-      });
-    }
-
-    if (!['entrada', 'saida'].includes(tipo)) {
-      return res.status(400).json({
-        message: 'Tipo de movimentação inválido'
+        message: 'Dispositivo não identificado!'
       });
     }
 
     if (!Number.isInteger(quantidade) || quantidade <= 0) {
       return res.status(400).json({
-        message: 'Quantidade inválida'
+        message: 'Quantidade inválida!'
+      });
+    }
+
+    if (!['entrada', 'saida'].includes(tipo)) {
+      return res.status(400).json({
+        message: 'Tipo de movimentação inválido!'
       });
     }
 
@@ -86,7 +86,7 @@ app.put('/api/produtos/:id/movimentar', async (req, res) => {
 
     if (resultado.rowCount === 0) {
       return res.status(400).json({
-        message: 'Produto não encontrado ou estoque insuficiente'
+        message: 'Estoque insuficiente ou produto não encontrado!'
       });
     }
 
@@ -97,9 +97,8 @@ app.put('/api/produtos/:id/movimentar', async (req, res) => {
 
   } catch (erro) {
     console.error(erro);
-
     res.status(500).json({
-      message: 'Erro ao movimentar produto'
+      message: 'Erro ao movimentar produto!'
     });
   }
 });
