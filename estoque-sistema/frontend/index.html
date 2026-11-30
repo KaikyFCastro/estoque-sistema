@@ -119,19 +119,61 @@ async function criar(){
 
 async function mov(id, tipo) {
   const q = prompt('Quantidade?');
-  if (!q) return;
-  const r = await fetch(API + '/produtos/' + id + '/movimentar', {
-    method: 'PUT',
-    headers: headers(),
-    body: JSON.stringify({ tipo, qtd: Number(q) })
-  });
-  if (r.ok) listar();
+
+  if (q === null) return;
+
+  const qtd = Number(q);
+
+  if (!Number.isInteger(qtd) || qtd <= 0) {
+    alert('Informe uma quantidade válida!');
+    return;
+  }
+
+  try {
+    const r = await fetch(API + '/api/produtos/' + id + '/movimentar', {
+      method: 'PUT',
+      headers: {
+        ...headers(),
+        'Content-Type': 'application/json',
+        'x-device-id': deviceId
+      },
+      body: JSON.stringify({ tipo, qtd })
+    });
+
+    if (r.ok) {
+      await listar();
+    } else {
+      alert('Erro ao movimentar: ' + await r.text());
+    }
+
+  } catch (erro) {
+    console.error(erro);
+    alert('Erro de conexão com o servidor.');
+  }
 }
 
 async function excluir(id) {
-  if (!confirm('Excluir?')) return;
-  await fetch(API + '/produtos/' + id, { method: 'DELETE', headers: headers() });
-  listar();
+  if (!confirm('Deseja excluir esse produto?')) return;
+
+  try {
+    const r = await fetch(API + '/api/produtos/' + id, {
+      method: 'DELETE',
+      headers: {
+        ...headers(),
+        'x-device-id': deviceId
+      }
+    });
+
+    if (r.ok) {
+      await listar();
+    } else {
+      alert('Erro ao excluir: ' + await r.text());
+    }
+
+  } catch (erro) {
+    console.error(erro);
+    alert('Erro de conexão com o servidor.');
+  }
 }
 
 listar();
