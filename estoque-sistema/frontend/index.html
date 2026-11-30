@@ -62,12 +62,23 @@ async function listar() {
   const el = document.getElementById('lista');
   el.innerHTML = produtos.map(p => `
     <div class="card">
-      <b>${p.nome}</b> - ${p.tipo} - R$ ${p.preco} - Qtd: ${p.quantidade}
+      <b>${p.nome}</b> - ${p.categoria} - R$ ${p.preco} - Qtd: ${p.quantidade}
       <button onclick="mov('${p.id}','entrada')">Entrada</button>
       <button onclick="mov('${p.id}','saida')">Saída</button>
       <button onclick="excluir('${p.id}')">Excluir</button>
     </div>
   `).join('');
+  // atualiza os contadores
+const total = produtos.length;
+const valorTotal = produtos.reduce((s, p) => s + (Number(p.preco) * Number(p.quantidade)), 0);
+const baixo = produtos.filter(p => Number(p.quantidade) <= Number(p.estoque_minimo)).length;
+
+const elTotal = document.getElementById('total-produtos');
+if (elTotal) elTotal.textContent = total;
+const elValor = document.getElementById('valor-total');
+if (elValor) elValor.textContent = 'R$ ' + valorTotal.toFixed(2);
+const elBaixo = document.getElementById('estoque-baixo');
+if (elBaixo) elBaixo.textContent = baixo;
 }
 
 async function criar(){
