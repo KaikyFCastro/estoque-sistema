@@ -30,7 +30,7 @@
 <input id="p-preco" type="number" placeholder="Preço ex: 5.50">
 <input id="p-qtd" type="number" placeholder="Quantidade inicial ex: 20">
 <input id="p-min" type="number" placeholder="Estoque mínimo ex: 5">
-<button class="btn-green" onclick="criar()">Adicionar Produto</button>
+<button class="btn-green" onclick="criar()"> Adicionar Produto</button>
 <p id="msg-add" style="color:#86efac;font-weight:bold"></p>
 </div>
 
@@ -81,7 +81,6 @@ async function criar(){
     document.getElementById('msg-add').innerText = "Digite o nome do produto!";
     return;
   }
-}
 
   document.getElementById('msg-add').innerText = "Adicionando...";
 
@@ -103,6 +102,7 @@ async function criar(){
   } else {
     const erro = await r.text();
     document.getElementById('msg-add').innerText = "Erro: " + erro;
+  }
   }
 
 
