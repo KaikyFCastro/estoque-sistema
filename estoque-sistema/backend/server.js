@@ -47,18 +47,94 @@ app.post('/api/produtos', async (req, res) => {
 
 // MOVIMENTAR
 app.put('/api/produtos/:id/movimentar', async (req, res) => {
-  const deviceId = req.headers['x-device-id'];
-  const { tipo, qtd } = req.body;
- const delta = tipo === 'entrada' ? Number(qtd) : -Number(qtd);
-await pool.query('DELETE FROM produtos WHERE id=$1 AND device_id=$2', [req.params.id, deviceId]);
-  res.json({ ok: true });
+  try {
+    const deviceId = req.headers['x-device-id'];
+    const { tipo, qtd } = req.body;
+    const quantidade = Number(qtd);
+
+    if (!deviceId) {
+      return res.status(400).json({
+        message: 'Dispositivo não identificado'
+      });
+    }
+
+    if (!['entrada', 'saida'].includes(tipo)) {
+      return res.status(400).json({
+        message: 'Tipo de movimentação inválido'
+      });
+    }
+
+    if (!Number.isInteger(quantidade) || quantidade <= 0) {
+      return res.status(400).json({
+        message: 'Quantidade inválida'
+      });
+    }
+
+    const delta = tipo === 'entrada'
+      ? quantidade
+      : -quantidade;
+
+    const resultado = await pool.query(
+      `UPDATE produtos
+       SET quantidade = quantidade + $1
+       WHERE id = $2
+       AND device_id = $3
+       AND quantidade + $1 >= 0
+       RETURNING *`,
+      [delta, req.params.id, deviceId]
+    );
+
+    if (resultado.rowCount === 0) {
+      return res.status(400).json({
+        message: 'Produto não encontrado ou estoque insuficiente'
+      });
+    }
+
+    res.json({
+      ok: true,
+      produto: resultado.rows[0]
+    });
+
+  } catch (erro) {
+    console.error(erro);
+
+    res.status(500).json({
+      message: 'Erro ao movimentar produto'
+    });
+  }
 });
 
 // EXCLUIR
 app.delete('/api/produtos/:id', async (req, res) => {
-  const deviceId = req.headers['x-device-id'];
-  await pool.query('DELETE FROM produtos WHERE id=? AND device_id=?', [req.params.id, deviceId]);
-  res.json({ ok: true });
+  try {
+    const deviceId = req.headers['x-device-id'];
+
+    if (!deviceId) {
+      return res.status(400).json({
+        message: 'Dispositivo não identificado'
+      });
+    }
+
+    const resultado = await pool.query(
+      'DELETE FROM produtos WHERE id = $1 AND device_id = $2',
+      [req.params.id, deviceId]
+    );
+
+    if (resultado.rowCount === 0) {
+      return res.status(404).json({
+        message: 'Produto não encontrado'
+      });
+    }
+
+    res.json({ ok: true });
+
+  } catch (erro) {
+    console.error(erro);
+
+    res.status(500).json({
+      message: 'Erro ao excluir produto'
+    });
+  }
 });
 
 const PORT = process.env.PORT || 3000;
